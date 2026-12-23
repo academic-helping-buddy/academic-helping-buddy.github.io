@@ -20,10 +20,10 @@
     .hero{background:linear-gradient(125deg,#102a43,#164e78);color:#fff;padding:76px 0 70px}.eyebrow{display:inline-block;padding:5px 11px;border:1px solid #ffffff45;border-radius:99px;color:#c6e2ff;font-size:.8rem;font-weight:750;letter-spacing:.06em;text-transform:uppercase}.hero h1{max-width:800px;font-size:clamp(2.35rem,6vw,4.1rem);line-height:1.1;letter-spacing:-.05em;margin:19px 0}.hero p{max-width:760px;color:#e1edf7;font-size:1.1rem;margin:0 0 24px}.btn{display:inline-block;padding:11px 17px;border-radius:8px;background:#fff;color:var(--navy);font-weight:800;text-decoration:none}.btn.alt{background:transparent;color:#fff;border:1px solid #ffffff70;margin-left:8px}
     main{padding:58px 0}.intro{max-width:780px;margin-bottom:34px}.kicker{color:var(--blue);font-size:.78rem;font-weight:850;text-transform:uppercase;letter-spacing:.09em}h2{color:var(--navy);font-size:clamp(1.65rem,3vw,2.25rem);line-height:1.2;letter-spacing:-.035em;margin:8px 0 12px}h3{color:var(--navy);margin:0 0 8px;font-size:1.12rem}.muted{color:var(--muted)}
     .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}.card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:23px}.card p{margin:0;color:var(--muted)}.card ul{padding-left:20px;margin:12px 0 0;color:var(--muted)}.band{margin:34px 0;padding:27px;border-radius:14px;background:var(--pale)}.band p{margin:6px 0 0;color:#486581}
-    .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.step{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}.step b{display:block;color:var(--navy);margin-bottom:5px}.step p{margin:0;color:var(--muted);font-size:.95rem}
+    .tutorial-tools{display:flex;align-items:center;gap:12px;margin:18px 0 20px}.searchbox{position:relative;flex:1;max-width:620px}.searchbox svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:19px;height:19px;color:var(--muted);pointer-events:none}.searchbox input{width:100%;padding:14px 16px 14px 45px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;outline-offset:3px}.tutorial-count{color:var(--muted);font-size:.92rem}.tutorial-list{display:grid;grid-template-columns:1fr;gap:12px}.tutorial-link{display:block;padding:20px 22px;background:#fff;border:1px solid var(--line);border-radius:12px;text-decoration:none;transition:border-color .15s,transform .15s}.tutorial-link:hover{border-color:var(--blue);transform:translateY(-1px)}.tutorial-link h3{margin:0 0 5px;color:var(--blue)}.tutorial-link p{margin:0;color:var(--muted)}.empty-state{display:none;padding:20px;background:#fff;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}\n    .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.step{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}.step b{display:block;color:var(--navy);margin-bottom:5px}.step p{margin:0;color:var(--muted);font-size:.95rem}
     .contact{margin-top:52px;background:var(--navy);color:#fff;text-align:center;padding:35px 24px;border-radius:16px}.contact h2{color:#fff}.contact p{color:#d9eaf7;max-width:650px;margin:0 auto 20px}.contact .btn{margin:4px}.contact .btn.alt{color:#fff}
     footer{text-align:center;padding:25px 15px;background:#0b1f33;color:#c3d3e0;font-size:.9rem}footer a{color:#fff;text-decoration:none}
-    @media(max-width:700px){.wrap{padding:0 18px}.hero{padding:58px 0}.grid,.steps{grid-template-columns:1fr}.btn.alt{margin:10px 0 0}.card{padding:20px}}
+    @media(max-width:700px){.wrap{padding:0 18px}.hero{padding:58px 0}.grid,.steps{grid-template-columns:1fr}.btn.alt{margin:10px 0 0}.card{padding:20px}.tutorial-tools{align-items:stretch;flex-direction:column}.tutorial-count{padding-left:2px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   </style>
   <script type="application/ld+json">
@@ -59,7 +59,25 @@
         <article class="card"><h3>Modules, chapters and project names</h3><p>Assignments may be identified by module, chapter, project letter or assessment number. Check the exact label in your course before choosing a tutorial, and contact AHB if you cannot find a close match.</p></article>
       </div>
     </section>
-    <section class="band"><h2>How to find the right SAM walkthrough</h2><p>Search using the exact project title plus the application, module or edition shown in your course. For example, include terms such as “Excel Module 2”, “SAM Capstone”, “New Perspectives” or “Illustrated”. Each AHB video will have its own dedicated page with a unique title and description. Explore the first dedicated walkthrough: <a href="sam-project-1a-excel-module-03-large-worksheets-charting-what-if-analysis.html">SAM Project 1a Excel Module 03 – Working with Large Worksheets, Charting and What-If Analysis</a>. More tutorial pages will be added as videos are published.</p></section>
+    <section id="sam-walkthroughs" style="margin-top:38px">
+      <span class="kicker">AHB video library</span>
+      <h2>Find a SAM walkthrough</h2>
+      <p class="muted">Search by project title, application, module, textbook series or edition. Select a tutorial title to open its dedicated page and watch the video.</p>
+      <div class="tutorial-tools">
+        <label class="searchbox">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+          <input id="samSearch" type="search" placeholder="Search SAM tutorials…" aria-label="Search SAM tutorials">
+        </label>
+        <span class="tutorial-count" id="tutorialCount" aria-live="polite">1 tutorial</span>
+      </div>
+      <div class="tutorial-list" id="tutorialList">
+        <a class="tutorial-link" href="sam-project-1a-excel-module-03-large-worksheets-charting-what-if-analysis.html" data-search="sam project 1a excel module 03 module 3 working with large worksheets charting what-if analysis cengage new perspectives illustrated shelly cashman textbook project">
+          <h3>SAM Project 1a Excel Module 03 – Working with Large Worksheets, Charting and What-If Analysis</h3>
+          <p>Cengage SAM · Microsoft Excel · Module 03 · Project 1a</p>
+        </a>
+      </div>
+      <p class="empty-state" id="samNoResults">No matching tutorial found. Try another project title, module or edition, or contact AHB for guidance.</p>
+    </section>
 
     <section>
       <span class="kicker">Simple next steps</span><h2>Need help with a specific SAM assignment?</h2>
