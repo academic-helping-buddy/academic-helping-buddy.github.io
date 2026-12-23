@@ -28,222 +28,59 @@
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: var(--ink);
-      background: var(--background);
-      line-height: 1.65;
-    }
+    body { margin: 0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--ink); background: var(--background); line-height: 1.65; }
     a { color: inherit; }
-    .site-header {
-      background: rgba(255,255,255,.96);
-      border-bottom: 1px solid var(--line);
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      backdrop-filter: blur(12px);
-    }
-    .nav {
-      max-width: 1160px;
-      margin: auto;
-      padding: 14px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-    .brand {
-      color: var(--navy);
-      font-weight: 800;
-      text-decoration: none;
-      letter-spacing: -.035em;
-      font-size: 1.08rem;
-      white-space: nowrap;
-    }
+    .site-header { background: rgba(255,255,255,.96); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; backdrop-filter: blur(12px); }
+    .nav { max-width: 1160px; margin: auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { color: var(--navy); font-weight: 800; text-decoration: none; letter-spacing: -.035em; font-size: 1.08rem; white-space: nowrap; }
     .nav-links { display: flex; align-items: center; gap: 22px; }
-    .nav-links a {
-      text-decoration: none;
-      color: var(--muted);
-      font-size: .92rem;
-      font-weight: 650;
-    }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: .92rem; font-weight: 650; }
     .nav-links a:hover { color: var(--blue); }
-    .nav-links .nav-cta {
-      background: var(--blue);
-      color: white;
-      padding: 9px 15px;
-      border-radius: 8px;
-    }
-    .hero {
-      background: radial-gradient(circle at 82% 18%, #285f91 0, transparent 32%), linear-gradient(125deg, #102a43, #164e78);
-      color: white;
-      padding: 88px 24px 82px;
-    }
+    .nav-links .nav-cta { background: var(--blue); color: white; padding: 9px 15px; border-radius: 8px; }
+    .hero { background: radial-gradient(circle at 82% 18%, #285f91 0, transparent 32%), linear-gradient(125deg, #102a43, #164e78); color: white; padding: 88px 24px 82px; }
     .hero-inner { max-width: 1160px; margin: auto; }
-    .eyebrow {
-      display: inline-block;
-      color: #c6e2ff;
-      background: rgba(255,255,255,.1);
-      border: 1px solid rgba(255,255,255,.18);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: .8rem;
-      font-weight: 750;
-      letter-spacing: .06em;
-      text-transform: uppercase;
-    }
-    h1 {
-      max-width: 790px;
-      margin: 20px 0 18px;
-      font-size: clamp(2.45rem, 6vw, 4.5rem);
-      line-height: 1.08;
-      letter-spacing: -.055em;
-    }
-    .hero p {
-      max-width: 700px;
-      color: #e1edf7;
-      font-size: clamp(1.05rem, 2vw, 1.2rem);
-      margin: 0 0 28px;
-    }
+    .eyebrow { display: inline-block; color: #c6e2ff; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); padding: 6px 12px; border-radius: 999px; font-size: .8rem; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; }
+    h1 { max-width: 790px; margin: 20px 0 18px; font-size: clamp(2.45rem, 6vw, 4.5rem); line-height: 1.08; letter-spacing: -.055em; }
+    .hero p { max-width: 700px; color: #e1edf7; font-size: clamp(1.05rem, 2vw, 1.2rem); margin: 0 0 28px; }
     .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-    .button {
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
-      padding: 12px 19px;
-      border-radius: 9px;
-      text-decoration: none;
-      font-weight: 750;
-      transition: transform .18s ease, background .18s ease;
-    }
+    .button { display: inline-flex; justify-content: center; align-items: center; padding: 12px 19px; border-radius: 9px; text-decoration: none; font-weight: 750; transition: transform .18s ease, background .18s ease; }
     .button:hover { transform: translateY(-2px); }
     .button-primary { color: var(--navy); background: white; }
     .button-secondary { color: white; border: 1px solid rgba(255,255,255,.45); }
     main { max-width: 1160px; margin: auto; padding: 68px 24px; }
     .section-heading { max-width: 720px; margin-bottom: 28px; }
-    .section-heading .kicker {
-      color: var(--blue);
-      font-size: .78rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: .09em;
-    }
-    h2 {
-      color: var(--navy);
-      font-size: clamp(1.8rem, 4vw, 2.55rem);
-      line-height: 1.2;
-      letter-spacing: -.04em;
-      margin: 8px 0 10px;
-    }
+    .section-heading .kicker { color: var(--blue); font-size: .78rem; font-weight: 800; text-transform: uppercase; letter-spacing: .09em; }
+    h2 { color: var(--navy); font-size: clamp(1.8rem, 4vw, 2.55rem); line-height: 1.2; letter-spacing: -.04em; margin: 8px 0 10px; }
     .section-heading p { color: var(--muted); margin: 0; }
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 24px;
-      box-shadow: 0 4px 16px rgba(16,42,67,.035);
-    }
-    .card .number {
-      display: inline-grid;
-      place-items: center;
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: var(--accent);
-      color: var(--blue);
-      font-weight: 850;
-      margin-bottom: 14px;
-    }
+    .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; box-shadow: 0 4px 16px rgba(16,42,67,.035); }
+    .card .number { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: var(--accent); color: var(--blue); font-weight: 850; margin-bottom: 14px; }
     .card h3 { color: var(--navy); margin: 0 0 8px; font-size: 1.15rem; }
     .card p { color: var(--muted); margin: 0; font-size: .96rem; }
-    .topic-list {
-      margin: 14px 0 0;
-      padding-left: 19px;
-      color: var(--muted);
-      font-size: .92rem;
-    }
-    .info-band {
-      margin-top: 54px;
-      padding: 34px;
-      border-radius: 18px;
-      background: #e8f3ff;
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 28px;
-      align-items: center;
-    }
+    .topic-list { margin: 14px 0 0; padding-left: 19px; color: var(--muted); font-size: .92rem; }
+    .info-band { margin-top: 54px; padding: 34px; border-radius: 18px; background: #e8f3ff; display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; align-items: center; }
     .info-band h2 { font-size: 1.8rem; margin-top: 0; }
     .info-band p { color: #486581; margin-bottom: 0; }
     .info-band .button { background: var(--blue); color: white; width: fit-content; }
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-      counter-reset: step;
-    }
-    .step {
-      background: white;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 22px;
-    }
+    .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .step { background: white; border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
     .step strong { display: block; color: var(--navy); margin-bottom: 6px; }
     .step p { margin: 0; color: var(--muted); font-size: .94rem; }
     .faq { max-width: 850px; }
-    details {
-      background: white;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 17px 20px;
-      margin: 10px 0;
-    }
+    details { background: white; border: 1px solid var(--line); border-radius: 10px; padding: 17px 20px; margin: 10px 0; }
     summary { color: var(--navy); font-weight: 750; cursor: pointer; }
     details p { color: var(--muted); margin-bottom: 0; }
-    .contact {
-      background: var(--navy);
-      color: white;
-      border-radius: 18px;
-      padding: 42px;
-      margin-top: 66px;
-      text-align: center;
-    }
+    .contact { background: var(--navy); color: white; border-radius: 18px; padding: 42px; margin-top: 66px; text-align: center; }
     .contact h2 { color: white; margin-top: 0; }
     .contact p { color: #d9eaf7; max-width: 650px; margin: 0 auto 22px; }
     .contact .actions { justify-content: center; }
     .contact .button-primary { color: var(--navy); }
     .contact .button-secondary { border-color: rgba(255,255,255,.4); }
-    footer {
-      background: #0b1f33;
-      color: #c3d3e0;
-      text-align: center;
-      padding: 25px 20px;
-      font-size: .9rem;
-    }
+    footer { background: #0b1f33; color: #c3d3e0; text-align: center; padding: 25px 20px; font-size: .9rem; }
     footer a { color: white; text-decoration: none; }
-    @media (max-width: 850px) {
-      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .info-band { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 620px) {
-      .nav { padding: 12px 18px; }
-      .nav-links { gap: 12px; }
-      .nav-links a:not(.nav-cta) { display: none; }
-      .hero { padding: 66px 20px; }
-      main { padding: 52px 18px; }
-      .cards, .steps { grid-template-columns: 1fr; }
-      .card { padding: 21px; }
-      .info-band, .contact { padding: 26px 22px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: .01ms !important; }
-    }
+    @media (max-width: 850px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .info-band { grid-template-columns: 1fr; } }
+    @media (max-width: 620px) { .nav { padding: 12px 18px; } .nav-links { gap: 12px; } .nav-links a:not(.nav-cta) { display: none; } .hero { padding: 66px 20px; } main { padding: 52px 18px; } .cards, .steps { grid-template-columns: 1fr; } .card { padding: 21px; } .info-band, .contact { padding: 26px 22px; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
   </style>
   <script type="application/ld+json">
   {
@@ -261,181 +98,35 @@
   <header class="site-header">
     <nav class="nav" aria-label="Main navigation">
       <a class="brand" href="#top">Academic Helping Buddy</a>
-      <div class="nav-links">
-        <a href="#tutorials">Tutorials</a>
-        <a href="#how-it-works">How it works</a>
-        <a class="nav-cta" href="#contact">Contact AHB</a>
-      </div>
+      <div class="nav-links"><a href="#tutorials">Tutorials</a><a href="#how-it-works">How it works</a><a class="nav-cta" href="#contact">Contact AHB</a></div>
     </nav>
   </header>
-
   <section class="hero" id="top">
     <div class="hero-inner">
       <span class="eyebrow">A Tutor · Student Saviour · And Your Buddy</span>
       <h1>Your tutor, student saviour and buddy for coursework.</h1>
       <p>From assignments and coursework to academic software projects, AHB helps students navigate learning challenges across a wide range of subjects. Explore practical walkthroughs, understand difficult topics and reach out when you need a buddy by your side.</p>
-      <div class="actions">
-        <a class="button button-primary" href="#tutorials">Explore tutorials</a>
-        <a class="button button-secondary" href="https://wa.me/917300163519?text=Hi%20AHB%2C%20I%20need%20help%20with%20an%20academic%20project." target="_blank" rel="noopener noreferrer">Message AHB on WhatsApp</a>
-      </div>
+      <div class="actions"><a class="button button-primary" href="#tutorials">Explore tutorials</a><a class="button button-secondary" href="https://wa.me/917300163519?text=Hi%20AHB%2C%20I%20need%20help%20with%20an%20academic%20project." target="_blank" rel="noopener noreferrer">Message AHB on WhatsApp</a></div>
     </div>
   </section>
-
   <main>
     <section id="tutorials" aria-labelledby="tutorial-heading">
-      <div class="section-heading">
-        <span class="kicker">Explore learning resources</span>
-        <h2 id="tutorial-heading">Coursework help, subject guidance and tutorials</h2>
-        <p>AHB helps students with coursework across a wide range of subjects and learning platforms. Major areas include Cengage SAM Projects, McGraw Hill SIMnet and Practice Operations Simulation, Pearson BTEC and MyLab IT, alongside business, IT, maths, statistics, accounting, finance and more. Each tutorial will have its own dedicated page and video details.</p>
-      </div>
-
+      <div class="section-heading"><span class="kicker">Explore learning resources</span><h2 id="tutorial-heading">Coursework help, subject guidance and tutorials</h2><p>AHB helps students with coursework across a wide range of subjects and learning platforms. Major areas include Cengage SAM Projects, McGraw Hill SIMnet and Practice Operations Simulation, Pearson BTEC and MyLab IT, alongside business, IT, maths, statistics, accounting, finance and more. Each tutorial will have its own dedicated page and video details.</p></div>
       <div class="cards">
-        <article class="card" id="sam-projects">
-          <span class="number">01</span>
-          <h3><a href="sam-projects.html">Cengage SAM Projects</a></h3>
-          <p>Guidance for Cengage SAM training, exams and projects across different books, series and editions.</p>
-          <ul class="topic-list">
-            <li>New Perspectives, Illustrated, Shelly Cashman and other editions</li>
-            <li>Excel, Word, PowerPoint and Access projects</li>
-            <li>Training, exams, projects and Capstone tasks</li>
-            <li><a href="sam-projects.html">Explore SAM tutorials and guidance →</a></li>
-          </ul>
-        </article>
-
-        <article class="card" id="simnet-projects">
-          <span class="number">02</span>
-          <h3><a href="simnet-projects.html">McGraw Hill SIMnet</a></h3>
-          <p>Guidance for McGraw Hill SIMnet lessons, Microsoft Office application projects and assessments.</p>
-          <ul class="topic-list">
-            <li>Guided and Independent Projects</li>
-            <li>Word, Excel, Access and PowerPoint</li>
-            <li>Practice and Capstone projects</li>
-          </ul>
-        </article>
-
-        <article class="card" id="mylab-it">
-          <span class="number">03</span>
-          <h3><a href="mylab-it.html">Pearson MyLab IT</a></h3>
-          <p>Practical help understanding MyLab IT activities and Microsoft Office tasks.</p>
-          <ul class="topic-list">
-            <li>Excel, Word, PowerPoint and Access activities</li>
-            <li>Projects, training and assessment guidance</li>
-            <li><a href="mylab-it.html">Explore MyLab IT tutorials and guidance →</a></li>
-          </ul>
-        </article>
-
-        <article class="card" id="btec">
-          <span class="number">04</span>
-          <h3><a href="btec-coursework.html">Pearson BTEC Coursework</a></h3>
-          <p>Coursework guidance across BTEC Business, Information Technology, Applied Science and related units.</p>
-          <ul class="topic-list">
-            <li>Business, IT and Applied Science assignments</li>
-            <li>Unit briefs, learning aims and assessment criteria</li>
-            <li><a href="btec-coursework.html">Explore BTEC coursework guidance →</a></li>
-          </ul>
-        </article>
-
-        <article class="card" id="practice-operations-simulation">
-          <span class="number">05</span>
-          <h3><a href="practice-operations-simulation.html">McGraw Hill Practice Operations Simulation</a></h3>
-          <p>Coursework guidance for the Practice Operations Simulation, including operations and business decision-making activities.</p>
-          <ul class="topic-list">
-            <li>Manufacturing and operations decisions</li>
-            <li>Production, suppliers and forecasting</li>
-            <li>Capacity planning, HR and performance analysis</li>
-          </ul>
-        </article>
-
-        <article class="card" id="statistics">
-          <span class="number">06</span>
-          <h3><a href="statistics-mathematics.html">Statistics and Mathematics</a></h3>
-          <p>Support with maths, statistics, quantitative coursework, practice questions and academic platforms.</p>
-          <ul class="topic-list">
-            <li>Pearson MyLab and statistics platforms</li>
-            <li>Algebra, probability and data analysis</li>
-            <li><a href="statistics-mathematics.html">Explore maths and statistics guidance →</a></li>
-            <li>Worked examples and problem-solving</li>
-          </ul>
-        </article>
-
-        <article class="card" id="business-finance">
-          <span class="number">07</span>
-          <h3>Business, Accounting and Finance</h3>
-          <p>Coursework and assignment guidance in business, management, economics, accounting, finance and related subjects.</p>
-          <ul class="topic-list">
-            <li>Accounting principles and calculations</li>
-            <li>Business management and operations</li>
-            <li>Finance concepts and analysis</li>
-          </ul>
-        </article>
+        <article class="card" id="sam-projects"><span class="number">01</span><h3><a href="sam-projects.html">Cengage SAM Projects</a></h3><p>Guidance for Cengage SAM training, exams and projects across different books, series and editions.</p><ul class="topic-list"><li>New Perspectives, Illustrated, Shelly Cashman and other editions</li><li>Excel, Word, PowerPoint and Access projects</li><li>Training, exams, projects and Capstone tasks</li><li><a href="sam-projects.html">Explore SAM tutorials and guidance →</a></li></ul></article>
+        <article class="card" id="simnet-projects"><span class="number">02</span><h3><a href="simnet-projects.html">McGraw Hill SIMnet</a></h3><p>Guidance for McGraw Hill SIMnet lessons, Microsoft Office application projects and assessments.</p><ul class="topic-list"><li>Guided and Independent Projects</li><li>Word, Excel, Access and PowerPoint</li><li>Practice and Capstone projects</li></ul></article>
+        <article class="card" id="mylab-it"><span class="number">03</span><h3><a href="mylab-it.html">Pearson MyLab IT</a></h3><p>Practical help understanding MyLab IT activities and Microsoft Office tasks.</p><ul class="topic-list"><li>Excel, Word, PowerPoint and Access activities</li><li>Projects, training and assessment guidance</li><li><a href="mylab-it.html">Explore MyLab IT tutorials and guidance →</a></li></ul></article>
+        <article class="card" id="btec"><span class="number">04</span><h3><a href="btec-coursework.html">Pearson BTEC Coursework</a></h3><p>Coursework guidance across BTEC Business, Information Technology, Applied Science and related units.</p><ul class="topic-list"><li>Business, IT and Applied Science assignments</li><li>Unit briefs, learning aims and assessment criteria</li><li><a href="btec-coursework.html">Explore BTEC coursework guidance →</a></li></ul></article>
+        <article class="card" id="practice-operations-simulation"><span class="number">05</span><h3><a href="practice-operations-simulation.html">McGraw Hill Practice Operations Simulation</a></h3><p>Coursework guidance for the Practice Operations Simulation, including operations and business decision-making activities.</p><ul class="topic-list"><li>Manufacturing and operations decisions</li><li>Production, suppliers and forecasting</li><li>Capacity planning, HR and performance analysis</li></ul></article>
+        <article class="card" id="statistics"><span class="number">06</span><h3><a href="statistics-mathematics.html">Statistics and Mathematics</a></h3><p>Support with maths, statistics, quantitative coursework, practice questions and academic platforms.</p><ul class="topic-list"><li>Pearson MyLab and statistics platforms</li><li>Algebra, probability and data analysis</li><li><a href="statistics-mathematics.html">Explore maths and statistics guidance →</a></li><li>Worked examples and problem-solving</li></ul></article>
+        <article class="card" id="business-finance"><span class="number">07</span><h3><a href="business-accounting-finance.html">Business, Accounting and Finance</a></h3><p>Coursework guidance across business studies, management, economics, accounting, finance, marketing and entrepreneurship.</p><ul class="topic-list"><li>Business management, strategy and operations</li><li>Financial and managerial accounting</li><li>Economics, finance and marketing</li><li><a href="business-accounting-finance.html">Explore business, accounting and finance guidance →</a></li></ul></article>
       </div>
     </section>
-
-    <section class="info-band" aria-labelledby="video-heading">
-      <div>
-        <span class="kicker">Watch and learn</span>
-        <h2 id="video-heading">A unique walkthrough for every topic</h2>
-        <p>Every AHB video will have its own dedicated link and tailored title, description, metadata, tags and SEO content. That means each project, assignment or topic can be found through its own relevant search terms—not repeated generic descriptions.</p>
-      </div>
-      <a class="button" href="#contact">Ask about a project</a>
-    </section>
-
-    <section id="how-it-works" style="padding-top:68px" aria-labelledby="steps-heading">
-      <div class="section-heading">
-        <span class="kicker">Getting started</span>
-        <h2 id="steps-heading">How Academic Helping Buddy works</h2>
-        <p>Start with a tutorial, identify the part you need help understanding, and contact us with the project details.</p>
-      </div>
-      <div class="steps">
-        <article class="step">
-          <strong>1. Find your topic</strong>
-          <p>Browse the platform and subject areas to find a relevant tutorial or walkthrough.</p>
-        </article>
-        <article class="step">
-          <strong>2. Review the guidance</strong>
-          <p>Use the explanations and video demonstrations to understand the software or task.</p>
-        </article>
-        <article class="step">
-          <strong>3. Contact AHB</strong>
-          <p>Send the platform name, project title and the specific issue you want guidance with.</p>
-        </article>
-      </div>
-    </section>
-
-    <section style="padding-top:68px" aria-labelledby="faq-heading">
-      <div class="section-heading">
-        <span class="kicker">FAQs</span>
-        <h2 id="faq-heading">Frequently asked questions</h2>
-      </div>
-      <div class="faq">
-        <details>
-          <summary>What platforms does AHB cover?</summary>
-          <p>AHB supports coursework across a broad range of subjects, including business, economics, accounting, finance, maths, statistics, IT, BTEC and Microsoft Office work. Major platforms include Cengage SAM Projects (across editions), McGraw Hill SIMnet and Practice Operations Simulation, Pearson BTEC and Pearson MyLab IT, plus other academic tools.</p>
-        </details>
-        <details>
-          <summary>Where can I watch AHB video tutorials?</summary>
-          <p>AHB publishes focused video demonstrations for individual projects, assignments, modules and topics. Each video is intended to have its own unique page link and search-optimised information.</p>
-        </details>
-        <details>
-          <summary>How can I ask about a specific project?</summary>
-          <p>Contact AHB by WhatsApp or email. Include the platform, course or project title, and a short description of what you are trying to understand.</p>
-        </details>
-      </div>
-    </section>
-
-    <section class="contact" id="contact" aria-labelledby="contact-heading">
-      <h2 id="contact-heading">Need a tutor and a buddy for your coursework?</h2>
-      <p>Tell us which platform or subject you are working on. Share the project title and your question so we can understand what support you need.</p>
-      <div class="actions">
-        <a class="button button-primary" href="https://wa.me/917300163519?text=Hi%20AHB%2C%20I%20would%20like%20to%20ask%20about%20an%20academic%20project." target="_blank" rel="noopener noreferrer">WhatsApp: +91 73001 63519</a>
-        <a class="button button-secondary" href="mailto:anupam4801@gmail.com">Email AHB</a>
-      </div>
-    </section>
+    <section class="info-band" aria-labelledby="video-heading"><div><span class="kicker">Watch and learn</span><h2 id="video-heading">A unique walkthrough for every topic</h2><p>Every AHB video will have its own dedicated link and tailored title, description, metadata, tags and SEO content. That means each project, assignment or topic can be found through its own relevant search terms—not repeated generic descriptions.</p></div><a class="button" href="#contact">Ask about a project</a></section>
+    <section id="how-it-works" style="padding-top:68px" aria-labelledby="steps-heading"><div class="section-heading"><span class="kicker">Getting started</span><h2 id="steps-heading">How Academic Helping Buddy works</h2><p>Start with a tutorial, identify the part you need help understanding, and contact us with the project details.</p></div><div class="steps"><article class="step"><strong>1. Find your topic</strong><p>Browse the platform and subject areas to find a relevant tutorial or walkthrough.</p></article><article class="step"><strong>2. Review the guidance</strong><p>Use the explanations and video demonstrations to understand the software or task.</p></article><article class="step"><strong>3. Contact AHB</strong><p>Send the platform name, project title and the specific issue you want guidance with.</p></article></div></section>
+    <section style="padding-top:68px" aria-labelledby="faq-heading"><div class="section-heading"><span class="kicker">FAQs</span><h2 id="faq-heading">Frequently asked questions</h2></div><div class="faq"><details><summary>What platforms does AHB cover?</summary><p>AHB supports coursework across a broad range of subjects, including business, economics, accounting, finance, maths, statistics, IT, BTEC and Microsoft Office work. Major platforms include Cengage SAM Projects (across editions), McGraw Hill SIMnet and Practice Operations Simulation, Pearson BTEC and Pearson MyLab IT, plus other academic tools.</p></details><details><summary>Where can I watch AHB video tutorials?</summary><p>AHB publishes focused video demonstrations for individual projects, assignments, modules and topics. Each video is intended to have its own unique page link and search-optimised information.</p></details><details><summary>How can I ask about a specific project?</summary><p>Contact AHB by WhatsApp or email. Include the platform, course or project title, and a short description of what you are trying to understand.</p></details></div></section>
+    <section class="contact" id="contact" aria-labelledby="contact-heading"><h2 id="contact-heading">Need a tutor and a buddy for your coursework?</h2><p>Tell us which platform or subject you are working on. Share the project title and your question so we can understand what support you need.</p><div class="actions"><a class="button button-primary" href="https://wa.me/917300163519?text=Hi%20AHB%2C%20I%20would%20like%20to%20ask%20about%20an%20academic%20project." target="_blank" rel="noopener noreferrer">WhatsApp: +91 73001 63519</a><a class="button button-secondary" href="mailto:anupam4801@gmail.com">Email AHB</a></div></section>
   </main>
-
-  <footer>
-    <p>© 2026 Academic Helping Buddy. Educational tutorials and project guidance.</p>
-    <p><a href="mailto:anupam4801@gmail.com">anupam4801@gmail.com</a> · <a href="https://wa.me/917300163519">WhatsApp</a></p>
-  </footer>
+  <footer><p>© 2026 Academic Helping Buddy. Educational tutorials and project guidance.</p><p><a href="mailto:anupam4801@gmail.com">anupam4801@gmail.com</a> · <a href="https://wa.me/917300163519">WhatsApp</a></p></footer>
 </body>
 </html>
