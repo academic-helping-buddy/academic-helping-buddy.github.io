@@ -91,5 +91,31 @@
   </main>
     <p class="muted" style="font-size:.88rem;margin-top:22px">Academic Helping Buddy is an independent educational guidance service and is not affiliated with or endorsed by Cengage.</p>
   <footer>© 2026 Academic Helping Buddy · <a href="index.html">Back to homepage</a> · <a href="mailto:anupam4801@gmail.com">Contact AHB</a></footer>
+  <script>
+    (() => {
+      const input = document.getElementById('samSearch');
+      const items = [...document.querySelectorAll('.tutorial-link')];
+      const count = document.getElementById('tutorialCount');
+      const empty = document.getElementById('samNoResults');
+      const params = new URLSearchParams(location.search);
+      const initialQuery = params.get('q') || '';
+      input.value = initialQuery;
+      const filter = () => {
+        const query = input.value.trim().toLowerCase();
+        let visible = 0;
+        items.forEach(item => {
+          const haystack = (item.textContent + ' ' + (item.dataset.search || '')).toLowerCase();
+          const match = !query || haystack.includes(query);
+          item.hidden = !match;
+          if (match) visible++;
+        });
+        count.textContent = visible + (visible === 1 ? ' tutorial' : ' tutorials');
+        empty.style.display = visible ? 'none' : 'block';
+      };
+      input.addEventListener('input', filter);
+      filter();
+      if (initialQuery) document.getElementById('sam-walkthroughs').scrollIntoView({block:'start'});
+    })();
+  </script>
 </body>
 </html>
