@@ -23,6 +23,8 @@
     .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.step{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}.step b{display:block;color:var(--navy);margin-bottom:5px}.step p{margin:0;color:var(--muted);font-size:.95rem}
     .contact{margin-top:52px;background:var(--navy);color:#fff;text-align:center;padding:35px 24px;border-radius:16px}.contact h2{color:#fff}.contact p{color:#d9eaf7;max-width:650px;margin:0 auto 20px}.contact .btn{margin:4px}.contact .btn.alt{color:#fff}
     footer{text-align:center;padding:25px 15px;background:#0b1f33;color:#c3d3e0;font-size:.9rem}footer a{color:#fff;text-decoration:none}
+
+    .tutorial-index{margin:38px 0;padding:28px;background:#fff;border:1px solid var(--line);border-radius:14px}.tutorial-search{display:flex;gap:8px;max-width:620px;margin:18px 0}.tutorial-search input{flex:1;min-width:0;border:1px solid var(--line);border-radius:8px;padding:12px 14px;font:inherit}.tutorial-search button{width:46px;border:0;border-radius:8px;background:var(--blue);color:#fff;display:grid;place-items:center;cursor:pointer}.tutorial-search svg{width:20px;height:20px}.tutorial-result{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:16px 0;border-top:1px solid var(--line)}.tutorial-result a{font-weight:800;color:var(--blue);text-decoration:none}.tutorial-result p{margin:3px 0 0;color:var(--muted);font-size:.92rem}.no-results{display:none;color:var(--muted);padding:12px 0}
     @media(max-width:700px){.wrap{padding:0 18px}.hero{padding:58px 0}.grid,.steps{grid-template-columns:1fr}.btn.alt{margin:10px 0 0}.card{padding:20px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   </style>
@@ -60,6 +62,21 @@
       </div>
     </section>
     <section class="band"><h2>How to find the right SIMnet tutorial</h2><p>Search using “SIMnet” plus the activity type, application, chapter or exact title shown in your course. For example, include terms such as “Excel Guided Project”, “Word Independent Project”, “PowerPoint Capstone Project”, “SIMbook” or the specific lesson/module number. Each AHB video will have its own dedicated webpage with a distinct title, description, metadata and relevant search terms. Matching tutorial links will be added here as those pages are published.</p></section>
+
+    <section class="tutorial-index" id="simnet-tutorials">
+      <span class="kicker">AHB video walkthroughs</span>
+      <h2>Find a SIMnet tutorial</h2>
+      <p class="muted">Search by the exact project title, application, chapter or activity type. Select a tutorial title to open its dedicated video page.</p>
+      <form class="tutorial-search" id="simnetSearchForm" role="search">
+        <label class="sr-only" for="simnetSearch">Search SIMnet tutorials</label>
+        <input id="simnetSearch" type="search" placeholder="Try: Excel Chapter 3 Advanced Project 3" aria-label="Search SIMnet tutorials">
+        <button type="submit" aria-label="Search tutorials"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg></button>
+      </form>
+      <div id="simnetTutorialList">
+        <article class="tutorial-result" data-search="simnet excel chapter 3 advanced project 3 central sierra excel advanced project three chapter 3"><div><a href="simnet-excel-chapter-3-advanced-project-3-central-sierra.html">SIMnet Excel Chapter 3 Advanced Project 3 – Central Sierra</a><p>McGraw Hill SIMnet · Microsoft Excel · Chapter 3 · Advanced Project 3</p></div></article>
+      </div>
+      <p class="no-results" id="simnetNoResults">No matching tutorial found. Try a shorter search or contact AHB for guidance.</p>
+    </section>
     <section>
       <span class="kicker">Simple next steps</span><h2>Need help with a specific SIMnet assignment?</h2>
       <div class="steps">
@@ -71,6 +88,21 @@
     <section class="contact"><h2>Your SIMnet task, your buddy</h2><p>Send AHB the course platform, application, chapter or module, and exact project title. Include the step you are finding difficult so we can understand what guidance you need.</p><a class="btn" href="https://wa.me/917300163519?text=Hi%20AHB%2C%20I%20need%20help%20understanding%20a%20McGraw%20Hill%20SIMnet%20task." target="_blank" rel="noopener noreferrer">WhatsApp AHB</a><a class="btn alt" href="mailto:anupam4801@gmail.com?subject=McGraw%20Hill%20SIMnet%20Question">Email AHB</a></section>
     <p class="muted" style="font-size:.88rem;margin-top:22px">Academic Helping Buddy is an independent educational guidance service and is not affiliated with or endorsed by McGraw Hill.</p>
   </main>
+
+  <script>
+    (function(){
+      const form=document.getElementById('simnetSearchForm');
+      const input=document.getElementById('simnetSearch');
+      const item=document.querySelector('.tutorial-result');
+      const empty=document.getElementById('simnetNoResults');
+      const params=new URLSearchParams(window.location.search);
+      if(params.has('q')) input.value=params.get('q');
+      function filter(){const q=input.value.toLowerCase().trim();const hay=item.dataset.search;const words=q.split(/\\s+/).filter(Boolean);const match=!q||words.every(word=>hay.includes(word));item.style.display=match?'flex':'none';empty.style.display=match?'none':'block';}
+      form.addEventListener('submit',function(event){event.preventDefault();filter();});
+      input.addEventListener('input',filter);
+      filter();
+    })();
+  </script>
   <footer>© 2026 Academic Helping Buddy · <a href="index.html">Back to homepage</a> · <a href="mailto:anupam4801@gmail.com">Contact AHB</a></footer>
 </body>
 </html>
