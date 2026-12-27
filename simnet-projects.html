@@ -89,19 +89,11 @@
     </section>
     <section class="band"><h2>How to find the right SIMnet tutorial</h2><p>Search using “SIMnet” plus the activity type, application, chapter or exact title shown in your course. For example, include terms such as “Excel Guided Project”, “Word Independent Project”, “PowerPoint Capstone Project”, “SIMbook” or the specific lesson/module number. Each AHB video will have its own dedicated webpage with a distinct title, description, metadata and relevant search terms. Matching tutorial links will be added here as those pages are published.</p></section>
 
-    <section class="tutorial-index" id="simnet-tutorials">
-      <span class="kicker">AHB video walkthroughs</span>
-      <h2>Find a SIMnet tutorial</h2>
-      <p class="muted">Search by the exact project title, application, chapter or activity type. Select a tutorial title to open its dedicated video page.</p>
-      <form class="tutorial-search" id="simnetSearchForm" role="search">
-        <label class="sr-only" for="simnetSearch">Search SIMnet tutorials</label>
-        <input id="simnetSearch" type="search" placeholder="Try: Excel Chapter 3 Advanced Project 3" aria-label="Search SIMnet tutorials">
-        <button type="submit" aria-label="Search tutorials"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg></button>
-      </form>
-      <div id="simnetTutorialList">
-        <article class="tutorial-result" data-search="simnet excel chapter 3 advanced project 3 central sierra excel advanced project three chapter 3"><div><a href="simnet-excel-chapter-3-advanced-project-3-central-sierra.html">SIMnet Excel Chapter 3 Advanced Project 3 – Central Sierra</a><p>McGraw Hill SIMnet · Microsoft Excel · Chapter 3 · Advanced Project 3</p></div></article>
-      </div>
-      <p class="no-results" id="simnetNoResults">No matching tutorial found. Try a shorter search or contact AHB for guidance.</p>
+    
+    <section class="band" aria-labelledby="simnet-video-library-heading">
+      <h2 id="simnet-video-library-heading">Explore AHB's SIMnet video tutorials</h2>
+      <p>Open the separate SIMnet collection to browse video walkthroughs for Microsoft Office projects and other SIMnet activities. This category page remains focused on explaining the platform and coursework.</p>
+      <a class="btn" href="simnet-video-tutorials.html">Browse SIMnet Video Tutorials →</a>
     </section>
     <section>
       <span class="kicker">Simple next steps</span><h2>Need help with a specific SIMnet assignment?</h2>
@@ -115,21 +107,7 @@
     <p class="muted" style="font-size:.88rem;margin-top:22px">Academic Helping Buddy is an independent educational guidance service and is not affiliated with or endorsed by McGraw Hill.</p>
   </main>
 
-  <script>
-    (function(){
-      const form=document.getElementById('simnetSearchForm');
-      const input=document.getElementById('simnetSearch');
-      const item=document.querySelector('.tutorial-result');
-      const empty=document.getElementById('simnetNoResults');
-      const params=new URLSearchParams(window.location.search);
-      if(params.has('q')) input.value=params.get('q');
-      function filter(){const q=input.value.toLowerCase().trim();const hay=item.dataset.search;const words=q.split(/\\s+/).filter(Boolean);const match=!q||words.every(word=>hay.includes(word));item.style.display=match?'flex':'none';empty.style.display=match?'none':'block';}
-      form.addEventListener('submit',function(event){event.preventDefault();filter();});
-      input.addEventListener('input',filter);
-      filter();
-    })();
-  </script>
-  <footer>© 2026 Academic Helping Buddy · <a href="index.html">Back to homepage</a> · <a href="mailto:anupam4801@gmail.com">Contact AHB</a>
+<footer>© 2026 Academic Helping Buddy · <a href="index.html">Back to homepage</a> · <a href="mailto:anupam4801@gmail.com">Contact AHB</a>
     <div class="social-links" aria-label="Follow Academic Helping Buddy"><a class="social-icon" href="https://vimeo.com/user264827119" target="_blank" rel="noopener noreferrer" aria-label="AHB on Vimeo" title="Vimeo"><img src="https://cdn.simpleicons.org/vimeo/1AB7EA" alt="" aria-hidden="true" loading="lazy"></a><a class="social-icon" href="https://www.linkedin.com/showcase/ahb-showcase/home/" target="_blank" rel="noopener noreferrer" aria-label="AHB on LinkedIn" title="LinkedIn"><span class="social-mark linkedin-mark" aria-hidden="true">in</span></a><a class="social-icon" href="https://www.facebook.com/profile.php?id=61586015250166" target="_blank" rel="noopener noreferrer" aria-label="AHB on Facebook" title="Facebook"><img src="https://cdn.simpleicons.org/facebook/0866FF" alt="" aria-hidden="true" loading="lazy"></a><a class="social-icon" href="https://in.pinterest.com/academichelpingbuddy/" target="_blank" rel="noopener noreferrer" aria-label="AHB on Pinterest" title="Pinterest"><img src="https://cdn.simpleicons.org/pinterest/BD081C" alt="" aria-hidden="true" loading="lazy"></a><a class="social-icon" href="https://www.instagram.com/academic_helping_buddy_ahb/?hl=en" target="_blank" rel="noopener noreferrer" aria-label="AHB on Instagram" title="Instagram"><img src="https://cdn.simpleicons.org/instagram/E4405F" alt="" aria-hidden="true" loading="lazy"></a><a class="social-icon" href="https://www.tiktok.com/@academichelpingbuddy" target="_blank" rel="noopener noreferrer" aria-label="AHB on TikTok" title="TikTok"><img src="https://cdn.simpleicons.org/tiktok/111111" alt="" aria-hidden="true" loading="lazy"></a><a class="social-icon" href="https://www.youtube.com/@AcademicHelpingBuddy" target="_blank" rel="noopener noreferrer" aria-label="AHB on YouTube" title="YouTube"><img src="https://cdn.simpleicons.org/youtube/FF0033" alt="" aria-hidden="true" loading="lazy"></a><a class="social-icon" href="https://rumble.com/user/Academic_Helping_Buddy?e9s=src_v1_sa" target="_blank" rel="noopener noreferrer" aria-label="AHB on Rumble" title="Rumble"><span class="social-mark" aria-hidden="true">R</span></a></div>
   </footer>
 
