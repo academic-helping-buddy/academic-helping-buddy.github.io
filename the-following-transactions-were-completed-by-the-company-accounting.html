@@ -236,32 +236,55 @@
     document.body.appendChild(script);
   }
 
-  form.addEventListener("submit", async function (event) {
+  // Submit through a hidden iframe to avoid cross-origin fetch/CORS issues.
+  const submitFrame = document.createElement("iframe");
+  submitFrame.name = "ahb-comment-submit-frame";
+  submitFrame.title = "Comment submission";
+  submitFrame.setAttribute("aria-hidden", "true");
+  submitFrame.tabIndex = -1;
+  submitFrame.style.cssText = "position:absolute;width:1px;height:1px;border:0;left:-9999px;";
+  document.body.appendChild(submitFrame);
+
+  form.method = "POST";
+  form.action = endpoint;
+  form.target = submitFrame.name;
+  document.getElementById("ahb-comment-consent").value = "yes";
+
+  let waitingForResponse = false;
+  let responseTimer = null;
+  submitFrame.addEventListener("load", function () {
+    if (!waitingForResponse) return; // Ignore the iframe's initial blank load.
+    waitingForResponse = false;
+    clearTimeout(responseTimer);
+    form.reset();
+    submit.disabled = false;
+    status.textContent = "Your comment was submitted to AHB for review. It will appear here if approved.";
+  });
+
+  form.addEventListener("submit", function (event) {
     event.preventDefault();
-    if (!form.reportValidity()) return;
+    if (!form.reportValidity() || waitingForResponse) return;
+
+    let videoField = form.querySelector('input[name="videoUrl"]');
+    if (!videoField) {
+      videoField = document.createElement("input");
+      videoField.type = "hidden";
+      videoField.name = "videoUrl";
+      form.appendChild(videoField);
+    }
+    videoField.value = videoUrl;
+
     submit.disabled = true;
     status.textContent = "Sending your comment…";
-
-    const payload = new URLSearchParams();
-    payload.set("email", document.getElementById("ahb-comment-email").value.trim());
-    payload.set("comment", document.getElementById("ahb-comment-message").value.trim());
-    payload.set("videoUrl", videoUrl);
-    payload.set("consent", document.getElementById("ahb-comment-consent").checked ? "yes" : "no");
-
-    try {
-      await fetch(endpoint, {
-        method: "POST",
-        mode: "no-cors",
-        credentials: "omit",
-        body: payload
-      });
-      form.reset();
-      status.textContent = "Your comment has been sent for review. It will appear here if approved.";
-    } catch (error) {
-      status.textContent = "We couldn't send your comment. Please check your connection and try again.";
-    } finally {
+    waitingForResponse = true;
+    responseTimer = setTimeout(function () {
+      waitingForResponse = false;
       submit.disabled = false;
-    }
+      status.textContent = "We couldn't confirm the submission. Please check the spreadsheet before trying again.";
+    }, 20000);
+
+    // Native form POST sends URL-encoded fields to Apps Script; the response loads invisibly.
+    HTMLFormElement.prototype.submit.call(form);
   });
 
   loadComments();
